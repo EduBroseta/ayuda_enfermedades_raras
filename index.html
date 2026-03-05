@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guía de Ayudas: Síndromes Genéticos y Dependencia en España</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0fdfa',
+                            100: '#ccfbf1',
+                            500: '#14b8a6', // Teal
+                            600: '#0d9488',
+                            700: '#0f766e',
+                            900: '#134e4a',
+                        },
+                        accent: {
+                            500: '#f59e0b', // Amber/Warmth
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #FDFDFB; /* Warm off-white */
+            color: #334155;
+        }
+        /* Chart Container Requirements */
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+        /* Hide scrollbar for clean horizontal lists if used */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="antialiased flex flex-col min-h-screen">
+
+    <!-- Chosen Palette: Warm Neutrals (Stone/Off-white background, Slate text) with Teal (Brand) for trust/healthcare and Amber (Accent) for important highlights. -->
+    
+    <!-- Application Structure Plan: 
+         1. Hero: Empathetic introduction setting the goal.
+         2. El Proceso (Timeline): Crucial educational step. Before getting aid, parents must understand the difference between Disability and Dependency certificates. Uses HTML/CSS layout.
+         3. Ayudas Estatales (Cards): Information applicable to all of Spain (Seguridad Social). Uses interactive cards.
+         4. Buscador por CC.AA. (Interactive Directory): Fulfills the specific user request. A selector that dynamically updates a detail panel with regional info to avoid overwhelming the user with a massive list at once.
+         5. Datos de Contexto (Chart): Visualizes typical waiting times to manage expectations (a critical part of the real-world experience).
+    -->
+
+    <!-- Visualization & Content Choices: 
+         - Timeline: Goal: Process understanding. Method: HTML/CSS flexbox steps. No SVG.
+         - State Aids: Goal: Detailed info. Method: Clickable cards revealing text.
+         - CCAA Selector: Goal: Specific regional discovery. Method: HTML Select/Buttons triggering JS to update DOM text.
+         - Wait Times Chart: Goal: Expectation management. Method: Chart.js Bar chart within constrained container.
+    -->
+
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. Emojis and HTML/CSS used for visuals. -->
+
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-stone-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <span class="text-2xl mr-2">🧭</span>
+                    <span class="font-bold text-brand-700 text-lg tracking-tight">Guía Ayudas Familia</span>
+                </div>
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="#proceso" class="text-sm font-medium text-slate-600 hover:text-brand-600 transition">El Proceso Base</a>
+                    <a href="#estatales" class="text-sm font-medium text-slate-600 hover:text-brand-600 transition">Ayudas Estatales</a>
+                    <a href="#ccaa" class="text-sm font-medium text-slate-600 hover:text-brand-600 transition">Buscador CC.AA.</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="bg-brand-50 py-16 lg:py-24 border-b border-brand-100 relative overflow-hidden">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+            <h1 class="text-4xl md:text-5xl font-bold text-slate-900 mb-6 leading-tight">
+                Navegando el sistema de ayudas para <span class="text-brand-700">Enfermedades Raras</span>
+            </h1>
+            <p class="text-lg md:text-xl text-slate-600 mb-8 max-w-2xl mx-auto">
+                Tener un hijo con un síndrome genético raro presenta muchos desafíos. Esta herramienta interactiva está diseñada para estructurar la información sobre las ayudas económicas y recursos disponibles en España, ayudándote a entender los pasos a seguir.
+            </p>
+            <a href="#proceso" class="inline-flex items-center justify-center px-6 py-3 border border-transparent text-base font-medium rounded-md text-white bg-brand-600 hover:bg-brand-700 shadow-sm transition">
+                Comenzar la ruta
+                <span class="ml-2">↓</span>
+            </a>
+        </div>
+    </header>
+
+    <main class="flex-grow">
+        
+        <!-- SECTION: El Proceso (Context & Education) -->
+        <section id="proceso" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-12">
+                <h2 class="text-3xl font-bold text-slate-900 mb-4">1. Los Pilares Fundamentales (El Proceso)</h2>
+                <p class="text-lg text-slate-600 max-w-3xl">
+                    Antes de solicitar ayudas económicas específicas, es fundamental obtener el reconocimiento oficial de la situación. En España, las ayudas pivotan sobre dos certificados distintos, gestionados por tu Comunidad Autónoma, pero válidos a nivel estatal.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Discapacidad -->
+                <div class="bg-white rounded-xl shadow-sm border border-stone-200 p-8 relative overflow-hidden group hover:shadow-md transition">
+                    <div class="absolute top-0 right-0 p-4 opacity-10 text-6xl group-hover:scale-110 transition duration-300">📄</div>
+                    <div class="w-12 h-12 bg-brand-100 rounded-full flex items-center justify-center text-brand-700 text-2xl mb-4">1</div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">Certificado de Discapacidad</h3>
+                    <p class="text-slate-600 mb-4">
+                        Reconoce legalmente que el niño tiene unas necesidades especiales. Se mide en porcentaje (%). <strong>El umbral clave es el 33%</strong>.
+                    </p>
+                    <ul class="text-sm text-slate-600 space-y-2">
+                        <li class="flex items-start"><span class="text-brand-500 mr-2">✓</span> Abre la puerta a la mayoría de prestaciones.</li>
+                        <li class="flex items-start"><span class="text-brand-500 mr-2">✓</span> Beneficios fiscales en IRPF.</li>
+                        <li class="flex items-start"><span class="text-brand-500 mr-2">✓</span> Ayudas a la educación (Becas NEAE).</li>
+                        <li class="flex items-start"><span class="text-brand-500 mr-2">✓</span> Tarjeta de aparcamiento (si hay movilidad reducida).</li>
+                    </ul>
+                </div>
+
+                <!-- Dependencia -->
+                <div class="bg-white rounded-xl shadow-sm border border-stone-200 p-8 relative overflow-hidden group hover:shadow-md transition">
+                    <div class="absolute top-0 right-0 p-4 opacity-10 text-6xl group-hover:scale-110 transition duration-300">🤝</div>
+                    <div class="w-12 h-12 bg-accent-100 rounded-full flex items-center justify-center text-accent-500 text-2xl mb-4">2</div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">Ley de Dependencia</h3>
+                    <p class="text-slate-600 mb-4">
+                        Valora la necesidad de ayuda de otra persona para realizar las actividades básicas de la vida diaria. Se clasifica en Grados (I, II, III).
+                    </p>
+                    <ul class="text-sm text-slate-600 space-y-2">
+                        <li class="flex items-start"><span class="text-accent-500 mr-2">✓</span> Grado III es Gran Dependencia.</li>
+                        <li class="flex items-start"><span class="text-accent-500 mr-2">✓</span> Da derecho al PIA (Programa Individual de Atención).</li>
+                        <li class="flex items-start"><span class="text-accent-500 mr-2">✓</span> <strong>Prestación Económica por Cuidados en el Entorno Familiar (PECEF).</strong></li>
+                        <li class="flex items-start"><span class="text-accent-500 mr-2">✓</span> Terapias y centros de atención temprana.</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="mt-8 bg-blue-50 border-l-4 border-blue-400 p-4 rounded-r-md">
+                <p class="text-sm text-blue-800">
+                    <strong>Consejo:</strong> Inicia ambos trámites (Discapacidad y Dependencia) lo antes posible tras el diagnóstico, ya que los tiempos de resolución suelen ser largos (meses).
+                </p>
+            </div>
+        </section>
+
+        <!-- SECTION: Ayudas Estatales -->
+        <section id="estatales" class="py-16 bg-stone-100 border-y border-stone-200">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="mb-12">
+                    <h2 class="text-3xl font-bold text-slate-900 mb-4">2. Ayudas Estatales (Seguridad Social)</h2>
+                    <p class="text-lg text-slate-600 max-w-3xl">
+                        Estas prestaciones son gestionadas por el Instituto Nacional de la Seguridad Social (INSS) y aplican en todo el territorio español. Haz clic en cada una para ver los detalles.
+                    </p>
+                </div>
+
+                <div class="space-y-4">
+                    <!-- Accordion Item 1 -->
+                    <div class="bg-white border border-stone-200 rounded-lg shadow-sm overflow-hidden">
+                        <button class="w-full px-6 py-4 text-left font-semibold text-lg text-slate-800 flex justify-between items-center focus:outline-none hover:bg-stone-50" onclick="toggleAccordion('acc1')">
+                            <span>Prestación por Hijo a Cargo con Discapacidad</span>
+                            <span id="icon-acc1" class="text-brand-600 font-bold transition-transform transform">+</span>
+                        </button>
+                        <div id="acc1" class="hidden px-6 pb-6 text-slate-600 border-t border-stone-100 pt-4">
+                            <p class="mb-3">Asignación económica que se reconoce por cada hijo a cargo menor de 18 años con una discapacidad igual o superior al 33%, o mayor de 18 años con discapacidad igual o superior al 65%.</p>
+                            <div class="bg-stone-50 p-4 rounded-md text-sm">
+                                <ul class="list-disc pl-5 space-y-1">
+                                    <li><strong>Menor de 18 años (>33%):</strong> Cuantía de 1.000 € anuales (83,33 €/mes). No exige límite de ingresos familiares.</li>
+                                    <li><strong>Mayor de 18 años (>65%):</strong> Cuantía de 5.439,60 € anuales (453,30 €/mes).</li>
+                                    <li><strong>Mayor de 18 años (>75% + ayuda 3ª persona):</strong> Cuantía de 8.158,80 € anuales (679,90 €/mes).</li>
+                                </ul>
+                                <p class="mt-2 text-xs italic">*Cuantías de referencia, sujetas a actualización anual.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Accordion Item 2 -->
+                    <div class="bg-white border border-stone-200 rounded-lg shadow-sm overflow-hidden">
+                        <button class="w-full px-6 py-4 text-left font-semibold text-lg text-slate-800 flex justify-between items-center focus:outline-none hover:bg-stone-50" onclick="toggleAccordion('acc2')">
+                            <span>Prestación CUME (Cuidado de Menores con Enfermedad Grave)</span>
+                            <span id="icon-acc2" class="text-brand-600 font-bold transition-transform transform">+</span>
+                        </button>
+                        <div id="acc2" class="hidden px-6 pb-6 text-slate-600 border-t border-stone-100 pt-4">
+                            <p class="mb-3">Ayuda económica que compensa la pérdida de ingresos de uno de los progenitores que <strong>reduce su jornada laboral</strong> (al menos un 50%) para el cuidado directo, continuo y permanente del menor afectado por cáncer u otra enfermedad grave.</p>
+                            <div class="bg-stone-50 p-4 rounded-md text-sm">
+                                <ul class="list-disc pl-5 space-y-1">
+                                    <li>Muchos síndromes genéticos raros que requieren hospitalización o cuidados continuos están en el listado de enfermedades graves aplicables.</li>
+                                    <li>Se cobra el 100% de la base reguladora equivalente a la reducción de jornada.</li>
+                                    <li>Ambos progenitores deben estar trabajando.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                     <!-- Accordion Item 3 -->
+                     <div class="bg-white border border-stone-200 rounded-lg shadow-sm overflow-hidden">
+                        <button class="w-full px-6 py-4 text-left font-semibold text-lg text-slate-800 flex justify-between items-center focus:outline-none hover:bg-stone-50" onclick="toggleAccordion('acc3')">
+                            <span>Ingreso Mínimo Vital (Complemento por Discapacidad)</span>
+                            <span id="icon-acc3" class="text-brand-600 font-bold transition-transform transform">+</span>
+                        </button>
+                        <div id="acc3" class="hidden px-6 pb-6 text-slate-600 border-t border-stone-100 pt-4">
+                            <p class="mb-3">Si la familia cumple los requisitos de vulnerabilidad económica para percibir el IMV, las cuantías garantizadas aumentan si hay miembros con un grado de discapacidad igual o superior al 65%.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION: Buscador CC.AA -->
+        <section id="ccaa" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-10 text-center">
+                <span class="text-4xl mb-4 block">📍</span>
+                <h2 class="text-3xl font-bold text-slate-900 mb-4">3. Ayudas por Comunidad Autónoma</h2>
+                <p class="text-lg text-slate-600 max-w-2xl mx-auto">
+                    La gestión de la Dependencia, Discapacidad y muchas ayudas sociales está transferida. Selecciona tu comunidad para ver los recursos específicos, deducciones autonómicas y enlaces a los organismos responsables.
+                </p>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-lg border border-stone-200 p-6 md:p-10 flex flex-col md:flex-row gap-8">
+                
+                <!-- Selector Area -->
+                <div class="w-full md:w-1/3">
+                    <label for="ccaa-select" class="block text-sm font-medium text-slate-700 mb-2">Selecciona Comunidad Autónoma</label>
+                    <select id="ccaa-select" class="block w-full rounded-md border-stone-300 shadow-sm focus:border-brand-500 focus:ring-brand-500 sm:text-lg p-3 bg-stone-50 border" onchange="updateCCAA()">
+                        <option value="" disabled selected>Elige una opción...</option>
+                        <option value="andalucia">Andalucía</option>
+                        <option value="aragon">Aragón</option>
+                        <option value="asturias">Asturias (Principado de)</option>
+                        <option value="baleares">Balears (Illes)</option>
+                        <option value="canarias">Canarias</option>
+                        <option value="cantabria">Cantabria</option>
+                        <option value="castillalamancha">Castilla-La Mancha</option>
+                        <option value="castillaleon">Castilla y León</option>
+                        <option value="cataluna">Cataluña / Catalunya</option>
+                        <option value="valencia">Comunitat Valenciana</option>
+                        <option value="extremadura">Extremadura</option>
+                        <option value="galicia">Galicia</option>
+                        <option value="madrid">Madrid (Comunidad de)</option>
+                        <option value="murcia">Murcia (Región de)</option>
+                        <option value="navarra">Navarra (Comunidad Foral de)</option>
+                        <option value="paisvasco">País Vasco / Euskadi</option>
+                        <option value="rioja">Rioja (La)</option>
+                        <option value="ceuta">Ceuta / Melilla</option>
+                    </select>
+                </div>
+
+                <!-- Results Area -->
+                <div class="w-full md:w-2/3 bg-stone-50 rounded-xl p-6 min-h-[300px] border border-stone-100 transition-all" id="ccaa-results">
+                    <div class="h-full flex flex-col items-center justify-center text-slate-400 text-center">
+                        <span class="text-4xl mb-3 block">🗺️</span>
+                        <p>Selecciona una Comunidad Autónoma en el menú de la izquierda para ver la información detallada.</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SECTION: Context Data (Expectations) -->
+        <section id="datos" class="py-16 bg-white border-t border-stone-200">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="mb-10 text-center">
+                    <h2 class="text-2xl font-bold text-slate-900 mb-4">Entendiendo los Tiempos (Contexto)</h2>
+                    <p class="text-md text-slate-600 max-w-2xl mx-auto">
+                        Es importante gestionar las expectativas. Los trámites de valoración (Discapacidad y Dependencia) sufren demoras significativas en toda España. Este gráfico ilustra la media estimada de meses de espera desde la solicitud hasta la resolución, aunque varía por región.
+                    </p>
+                </div>
+
+                <!-- Chart Container with strict Tailwind/CSS limits -->
+                <div class="chart-container">
+                    <canvas id="waitTimesChart"></canvas>
+                </div>
+                <p class="text-center text-xs text-slate-400 mt-4">* Datos ilustrativos basados en medias nacionales aproximadas de asociaciones del sector. La realidad varía mucho según la CC.AA.</p>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-slate-900 text-slate-400 py-8 text-center text-sm">
+        <p>Esta herramienta es de carácter informativo. Para gestiones oficiales, acude a los Servicios Sociales de tu Ayuntamiento o Centro de Salud (Trabajador/a Social).</p>
+    </footer>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // --- Accordion Logic ---
+        function toggleAccordion(id) {
+            const content = document.getElementById(id);
+            const icon = document.getElementById('icon-' + id);
+            
+            if (content.classList.contains('hidden')) {
+                content.classList.remove('hidden');
+                icon.textContent = '-';
+                icon.classList.add('rotate-180');
+            } else {
+                content.classList.add('hidden');
+                icon.textContent = '+';
+                icon.classList.remove('rotate-180');
+            }
+        }
+
+        // --- CCAA Data Base ---
+        // Contains summarized information to guide the user to the right regional entity.
+        const ccaaInfo = {
+            "andalucia": {
+                nombre: "Andalucía",
+                organo: "Consejería de Inclusión Social, Juventud, Familias e Igualdad",
+                ayudas: ["Renta Mínima de Inserción Social de Andalucía", "Deducciones autonómicas en el IRPF por discapacidad", "Ayudas Institucionales de Atención Temprana (CAIT)"],
+                nota: "El órgano encargado de valorar es el Centro de Valoración y Orientación (CVO)."
+            },
+            "aragon": {
+                nombre: "Aragón",
+                organo: "Instituto Aragonés de Servicios Sociales (IASS)",
+                ayudas: ["Ingreso Aragonés de Inserción (IAI)", "Deducciones por nacimiento/adopción de hijo con discapacidad", "Ayudas de Integración Familiar (AIF)"],
+                nota: "Gestión centralizada a través de las oficinas del IASS."
+            },
+            "asturias": {
+                nombre: "Principado de Asturias",
+                organo: "Consejería de Derechos Sociales y Bienestar",
+                ayudas: ["Salario Social Básico", "Deducción autonómica por cuidado de descendientes con discapacidad", "Programas de respiro familiar"],
+                nota: "Valoraciones a través de los Centros de Valoración de Personas con Discapacidad."
+            },
+            "baleares": {
+                nombre: "Illes Balears",
+                organo: "Conselleria de Famílies i Afers Socials",
+                ayudas: ["Renta Social Garantizada (RESOGA)", "Ayudas individuales para personas con discapacidad", "Atención Temprana a través de la red pública"],
+                nota: "La Dirección General de Atención a la Dependencia gestiona los PIA."
+            },
+            "canarias": {
+                nombre: "Canarias",
+                organo: "Dirección General de Discapacidad (Consejería de Bienestar Social)",
+                ayudas: ["Prestación Canaria de Inserción", "Deducciones fiscales específicas del régimen canario", "Ayudas económicas de pago único para rehabilitación"],
+                nota: "Los Cabildos Insulares tienen un peso importante en la gestión de centros."
+            },
+            "cantabria": {
+                nombre: "Cantabria",
+                organo: "Instituto Cántabro de Servicios Sociales (ICASS)",
+                ayudas: ["Renta Social Básica", "Ayudas para fomento de autonomía personal", "Programas de apoyo a familias cuidadoras"],
+                nota: "Trámites iniciales siempre desde los Servicios Sociales de Atención Primaria (Ayuntamiento)."
+            },
+            "castillalamancha": {
+                nombre: "Castilla-La Mancha",
+                organo: "Consejería de Bienestar Social",
+                ayudas: ["Ingreso Mínimo de Solidaridad", "Ayudas de Apoyo Excepcional", "Red de Servicios de Capacitación"],
+                nota: "Cuentan con una ley propia de Protección y Apoyo Garantizado para personas con discapacidad."
+            },
+            "castillaleon": {
+                nombre: "Castilla y León",
+                organo: "Gerencia de Servicios Sociales",
+                ayudas: ["Renta Garantizada de Ciudadanía", "Ayudas a familias para gastos especiales por discapacidad", "Bono Respiro"],
+                nota: "Destacan las ayudas específicas para la conciliación de familias con dependientes."
+            },
+            "cataluna": {
+                nombre: "Catalunya",
+                organo: "Departament de Drets Socials",
+                ayudas: ["Renda Garantida de Ciutadania (RGC)", "PUA (Prestació d'Atenció Social a les persones amb discapacitat) - Ayuda técnica", "Prestación por menor a cargo (autonómica)"],
+                nota: "La valoración la realizan los centros CAD (Centres d'Atenció a Persones amb Discapacitat)."
+            },
+            "valencia": {
+                nombre: "Comunitat Valenciana",
+                organo: "Conselleria de Serveis Socials, Igualtat i Habitatge",
+                ayudas: ["Renta Valenciana de Inclusión", "Ayudas personales para la promoción de la autonomía personal", "Deducción por familia numerosa o monoparental (compatible)"],
+                nota: "Trámites inician en servicios sociales municipales. Gran importancia de la Atención Temprana."
+            },
+            "extremadura": {
+                nombre: "Extremadura",
+                organo: "SEPAD (Servicio Extremeño de Promoción de la Autonomía y Atención a la Dependencia)",
+                ayudas: ["Renta Extremeña Garantizada", "Ayudas para la accesibilidad", "Subvenciones a entidades (que revierten en terapias)"],
+                nota: "Gestión integrada de Discapacidad y Dependencia bajo el SEPAD."
+            },
+            "galicia": {
+                nombre: "Galicia",
+                organo: "Consellería de Política Social e Xuventude",
+                ayudas: ["RISGA (Renda de Integración Social de Galicia)", "Bono Coidado (Ayuda para contratar servicios)", "Ayudas individuales para la promoción de la autonomía"],
+                nota: "El certificado de discapacidad se tramita en las Jefaturas Territoriales."
+            },
+            "madrid": {
+                nombre: "Comunidad de Madrid",
+                organo: "Consejería de Familia, Juventud y Asuntos Sociales",
+                ayudas: ["Renta Mínima de Inserción (RMI)", "Ayudas individuales a personas con discapacidad física, psíquica o sensorial", "Amplias deducciones en el tramo autonómico del IRPF"],
+                nota: "Los Centros Base son los encargados de la valoración y orientación."
+            },
+            "murcia": {
+                nombre: "Región de Murcia",
+                organo: "IMAS (Instituto Murciano de Acción Social)",
+                ayudas: ["Renta Básica de Inserción", "Ayudas Individualizadas (PVS)", "Atención Temprana gratuita y universal (reciente ley)"],
+                nota: "Toda la tramitación se centraliza a través del IMAS."
+            },
+            "navarra": {
+                nombre: "Comunidad Foral de Navarra",
+                organo: "Agencia Navarra de Autonomía y Desarrollo de las Personas (ANADP)",
+                ayudas: ["Renta Garantizada", "Ayudas económicas para tratamientos (Ortodoncia, gafas, logopedia) en menores", "Prestación económica vinculada al servicio"],
+                nota: "Régimen fiscal propio con deducciones específicas muy favorables."
+            },
+            "paisvasco": {
+                nombre: "País Vasco / Euskadi",
+                organo: "Diputaciones Forales (Álava, Bizkaia, Gipuzkoa)",
+                ayudas: ["Renta de Garantía de Ingresos (RGI)", "Prestaciones económicas por cuidado en el entorno (PECE)", "Ayudas técnicas y de adaptación"],
+                nota: "¡OJO! La gestión recae en las Diputaciones Forales, no en el Gobierno Vasco directamente. Debes acudir a los servicios sociales de tu territorio (Diputación de Bizkaia, Álava o Gipuzkoa)."
+            },
+            "rioja": {
+                nombre: "La Rioja",
+                organo: "Consejería de Salud y Políticas Sociales",
+                ayudas: ["Renta de Ciudadanía", "Ayudas para la autonomía personal", "Ayudas a la atención temprana"],
+                nota: "Centro de Valoración de la Discapacidad y Dependencia en Logroño."
+            },
+            "ceuta": {
+                nombre: "Ceuta y Melilla (Ciudades Autónomas)",
+                organo: "IMSERSO (Delegaciones Territoriales)",
+                ayudas: ["Ayudas del IMSERSO para personas mayores y con discapacidad", "Servicios centralizados por el Estado"],
+                nota: "A diferencia de las CC.AA., las competencias de valoración de discapacidad y dependencia las gestiona directamente el Estado a través del IMSERSO."
+            }
+        };
+
+        // --- CCAA Update Logic ---
+        function updateCCAA() {
+            const select = document.getElementById('ccaa-select');
+            const resultsDiv = document.getElementById('ccaa-results');
+            const value = select.value;
+
+            if (value && ccaaInfo[value]) {
+                const info = ccaaInfo[value];
+                
+                // Build HTML for the results
+                let html = `
+                    <div class="h-full flex flex-col animate-fade-in">
+                        <div class="flex items-center mb-4 pb-4 border-b border-stone-200">
+                            <span class="text-3xl mr-3">🏛️</span>
+                            <h3 class="text-2xl font-bold text-brand-700">${info.nombre}</h3>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <h4 class="text-sm uppercase tracking-wider text-slate-500 font-semibold mb-1">Órgano Gestor</h4>
+                            <p class="text-slate-800 font-medium">${info.organo}</p>
+                        </div>
+
+                        <div class="mb-4 flex-grow">
+                            <h4 class="text-sm uppercase tracking-wider text-slate-500 font-semibold mb-2">Ayudas y Programas Notables</h4>
+                            <ul class="space-y-2">
+                                ${info.ayudas.map(ayuda => `<li class="flex items-start"><span class="text-brand-500 mr-2 mt-0.5">▪</span> <span class="text-slate-700">${ayuda}</span></li>`).join('')}
+                            </ul>
+                        </div>
+
+                        <div class="bg-amber-50 p-4 rounded-lg border border-amber-100 mt-auto">
+                            <p class="text-sm text-amber-800 flex items-start">
+                                <span class="mr-2">💡</span>
+                                <span><strong>Nota Importante:</strong> ${info.nota}</span>
+                            </p>
+                        </div>
+                        
+                        <div class="mt-4 pt-4 border-t border-stone-200 text-sm text-slate-500 text-center">
+                            El primer paso siempre es acudir al <strong>Trabajador/a Social de tu Centro de Salud o Ayuntamiento</strong>. Ellos inician los trámites.
+                        </div>
+                    </div>
+                `;
+                
+                // Simple fade-in animation logic
+                resultsDiv.style.opacity = '0';
+                setTimeout(() => {
+                    resultsDiv.innerHTML = html;
+                    resultsDiv.style.opacity = '1';
+                }, 150);
+
+            } else {
+                resultsDiv.innerHTML = '<div class="h-full flex items-center justify-center text-slate-400">Selecciona una Comunidad Autónoma.</div>';
+            }
+        }
+
+        // --- Chart.js Implementation ---
+        document.addEventListener('DOMContentLoaded', function() {
+            const ctx = document.getElementById('waitTimesChart').getContext('2d');
+            
+            // Required constraint: maintainAspectRatio: false so it fills the parent .chart-container
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['Solicitud Discapacidad', 'Resolución Discapacidad', 'Solicitud Dependencia', 'Resolución PIA (Ayuda final)'],
+                    datasets: [{
+                        label: 'Meses estimados de espera (Media orientativa)',
+                        data: [1, 9, 1, 14], // Estimated months
+                        backgroundColor: [
+                            'rgba(15, 118, 110, 0.2)', // Brand light
+                            'rgba(15, 118, 110, 0.8)', // Brand dark
+                            'rgba(245, 158, 11, 0.2)', // Accent light
+                            'rgba(245, 158, 11, 0.8)'  // Accent dark
+                        ],
+                        borderColor: [
+                            'rgba(15, 118, 110, 1)',
+                            'rgba(15, 118, 110, 1)',
+                            'rgba(245, 158, 11, 1)',
+                            'rgba(245, 158, 11, 1)'
+                        ],
+                        borderWidth: 1,
+                        borderRadius: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false, // CRITICAL for filling the .chart-container
+                    plugins: {
+                        legend: {
+                            display: false // Hide legend to save space, title says it all
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return context.parsed.y + ' meses en promedio';
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            title: {
+                                display: true,
+                                text: 'Meses'
+                            }
+                        },
+                        x: {
+                            ticks: {
+                                callback: function(value) {
+                                    // Logic to wrap long labels (16 char roughly)
+                                    const label = this.getLabelForValue(value);
+                                    if(label.length > 15) {
+                                        return label.split(' '); // simple wrap by space for chart
+                                    }
+                                    return label;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
